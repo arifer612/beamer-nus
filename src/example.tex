@@ -1,0 +1,89 @@
+\documentclass[aspectratio=169]{beamer}
+
+ \usepackage[backend=biber]{biblatex}
+\addbibresource{references.bib}
+\hypersetup{colorlinks=true,citecolor=green}
+
+\usetheme{nus}
+
+\title{NUS Beamer Theme}
+\subtitle{An Example Deck of Slides}
+
+\author[A.~Er]{Arif~\surname{Er}}
+\collaborator{Charlie~\surname{Brown}}
+\collaborator{Fred~\surname{Flintstone}}
+
+\paper{\arxivcite{test-arxiv-1}}
+\paper{\arxivcite{test-arxiv-2}}
+\paper{\arxivcite{test-arxiv-3}}
+
+\institute[NUS]{National University of Singapore}
+\nuslogo
+
+\date{Dec. 19, 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\phantomtarget%
+\section{Items and Enums}
+\label{sec:items-and-enums}
+
+\begin{frame}{Items and Enums}
+  \begin{itemize}
+    \item First point
+    \begin{itemize}
+      \item First subitem
+      \item Second subitem
+      \begin{itemize}
+        \item First subsubitem
+        \item Second subsubitem
+        \item Third subsubitem
+      \end{itemize}
+      \item Third subitem
+    \end{itemize}
+    \item Second point
+    \begin{enumerate}
+      \item First subenum
+      \label{enum:first} \phantomtarget%
+      \item Second subenum
+      \label{enum:second} \phantomtarget%
+      \item Third subenum
+      \label{enum:third} \phantomtarget%
+    \end{enumerate}
+    \item Third point
+  \end{itemize}
+\end{frame}
+
+\section{Hyperlinking}
+\label{sec:hyperlinking}
+\phantomtarget%
+
+\begin{frame}{Hyperlinking}
+  \begin{itemize}
+    \item We can hyperlink to \beamerref{sec:items-and-enums}[Section~] without a problem.
+
+    \item We can also hyperlink to the enumerated points \refenum{enum:first}, \refenum{enum:third}, and \refenum{enum:second} without a problem too.
+
+    \item There is no point in hyperlinking to unenumerated items, so it is not implemented.
+  \end{itemize}
+\end{frame}
+
+\section*{References}
+\label{sec:references}
+
+\begin{frame}[t,allowframebreaks]
+  \frametitle{References}
+
+  \printbibliography[heading=none]
+
+\end{frame}
+
+\end{document}
