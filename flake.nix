@@ -5,8 +5,14 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
 
-    beamercolorthemenus.url = "github:arifer612/beamercolorthemenus";
-    beamerthemenus.url = "path:/home/arif/documents/research/presentations/themes/beamerthemenus";
+    beamercolorthemenus = {
+      url = "github:arifer612/beamercolorthemenus";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    beamerthemenus = {
+      url = "github:arifer612/beamerthemenus";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{ flake-parts, ... }:
