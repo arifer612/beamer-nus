@@ -29,6 +29,36 @@
           devShells.default = pkgs.mkShell {
             packages = [ tex ];
           };
+
+          packages.default = pkgs.stdenvNoCC.mkDerivation {
+            pname = "beamer-nus-examples";
+            version = "1.0.0";
+
+            src = ./.;
+
+            nativeBuildInputs = [
+              tex
+            ] ++ (with pkgs; [
+              gnumake
+              bash
+            ]);
+
+            buildPhase = ''
+              runHook prebuild
+              make V=1 all
+              runHook postBuild
+            '';
+
+            installPhase = ''
+              runHook preInstall
+
+              mkdir -p $out
+              install -Dm644 build/example.pdf $out/example.pdf
+
+              runHook postInstall
+            '';
+          };
+
         };
     };
 }
