@@ -1,0 +1,63 @@
+---
+name: Build and Publish Example
+
+on:
+  push:
+    tags:
+      - 'v*.*'
+    branches:
+      - 'release/v*.*'
+
+  pull_request:
+    branches:
+      - 'release/v*.*'
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+env:
+  PKG_NAME: example
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: DeterminateSystems/determinate-nix-action@v3.25.0
+
+      - name: Compile Example
+        run: nix build -L --no-update-lock-file ".#${PKG_NAME}"
+
+      - name: Upload Zipped Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: example-zip
+          path: result/*.pdf
+          if-no-files-found: error
+
+  publish:
+    runs-on: ubuntu-latest
+    if: github.ref_type == 'tag'
+    needs: build
+    permissions:
+      contents: write
+    steps:
+      - name: Download Zipped Artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: example-zip
+          path: result
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: result/*.pdf
+          generate_release_notes: true
+          fail_on_unmatched_files: true

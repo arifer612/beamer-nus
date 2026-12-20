@@ -1,7 +1,7 @@
 NAME  = example
 SHELL = bash
 
-SRC   = src
+SRC   = example
 BUILD = build
 
 export TEXINPUTS := $(SRC):$(TEXINPUTS)
