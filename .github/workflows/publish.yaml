@@ -33,7 +33,7 @@ jobs:
           run: |
             apk add --no-cache bash make
 
-            make all
+            make V=1 all
 
             release_ref="${{ github.event_name == 'pull_request' && github.base_ref || github.ref_name }}"
 
