@@ -2,14 +2,16 @@
   "nodes": {
     "beamercolorthemenus": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": [
+          "nixpkgs"
+        ]
       },
       "locked": {
-        "lastModified": 1797609754,
-        "narHash": "sha256-vg5LwthL0y0isaBwnsQ7nAoLklmwsHqUZbH34ss1nwg=",
+        "lastModified": 1797768334,
+        "narHash": "sha256-/V+1iAEjVPkUaEUab1vY10sL4JwerYeBK6h6lVDlQZs=",
         "owner": "arifer612",
         "repo": "beamercolorthemenus",
-        "rev": "20a4306518b4c015658d5f79b7a08da03212032e",
+        "rev": "7245811c6aa1fc6c4478de88a4d5a6f9950414b9",
         "type": "github"
       },
       "original": {
@@ -20,17 +22,22 @@
     },
     "beamerthemenus": {
       "inputs": {
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": [
+          "nixpkgs"
+        ]
       },
       "locked": {
-        "lastModified": 1797682995,
-        "narHash": "sha256-u3wn0zv/H5LgzitsCLrOEygrcgqe+3nZYqF67hnTGlY=",
-        "path": "/home/arif/documents/research/presentations/themes/beamerthemenus",
-        "type": "path"
+        "lastModified": 1797757882,
+        "narHash": "sha256-rrSkjaSGF3RnHHFQ4R8M8FjCnhS3UhFYT7WJHQETqC0=",
+        "owner": "arifer612",
+        "repo": "beamerthemenus",
+        "rev": "f14f19e68046e3ea5a33694d64ef376e5de1a305",
+        "type": "github"
       },
       "original": {
-        "path": "/home/arif/documents/research/presentations/themes/beamerthemenus",
-        "type": "path"
+        "owner": "arifer612",
+        "repo": "beamerthemenus",
+        "type": "github"
       }
     },
     "flake-parts": {
@@ -82,44 +89,12 @@
         "type": "github"
       }
     },
-    "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_3": {
-      "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "beamercolorthemenus": "beamercolorthemenus",
         "beamerthemenus": "beamerthemenus",
         "flake-parts": "flake-parts",
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": "nixpkgs"
       }
     }
   },
