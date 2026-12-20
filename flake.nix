@@ -19,7 +19,7 @@
 
       perSystem = { pkgs, inputs', ... }:
         let
-          tex = pkgs.texliveBasic.withPackages (ps: with ps; [
+          tex = pkgs.texliveFull.withPackages (ps: with ps; [
             beamer
             inputs'.beamercolorthemenus.packages.default
             inputs'.beamerthemenus.packages.default
