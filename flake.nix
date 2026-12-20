@@ -1,5 +1,5 @@
 {
-  description = "NUS Beamer Theme";
+  description = "NUS Beamer Theme Examples and Templates";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -32,39 +32,36 @@
           ]);
         in
         {
-          devShells.default = pkgs.mkShell {
-            packages = [ tex ];
+          packages = {
+            example = pkgs.stdenvNoCC.mkDerivation {
+              pname = "beamer-nus-examples";
+              version = "1.0.0";
+
+              src = ./.;
+
+              nativeBuildInputs = [
+                tex
+              ] ++ (with pkgs; [
+                gnumake
+                bash
+              ]);
+
+              buildPhase = ''
+                runHook prebuild
+                make V=1 all
+                runHook postBuild
+              '';
+
+              installPhase = ''
+                runHook preInstall
+
+                mkdir -p $out
+                install -Dm644 build/example.pdf $out/example.pdf
+
+                runHook postInstall
+              '';
+            };
           };
-
-          packages.default = pkgs.stdenvNoCC.mkDerivation {
-            pname = "beamer-nus-examples";
-            version = "1.0.0";
-
-            src = ./.;
-
-            nativeBuildInputs = [
-              tex
-            ] ++ (with pkgs; [
-              gnumake
-              bash
-            ]);
-
-            buildPhase = ''
-              runHook prebuild
-              make V=1 all
-              runHook postBuild
-            '';
-
-            installPhase = ''
-              runHook preInstall
-
-              mkdir -p $out
-              install -Dm644 build/example.pdf $out/example.pdf
-
-              runHook postInstall
-            '';
-          };
-
         };
     };
 }
